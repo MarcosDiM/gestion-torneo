@@ -1,0 +1,19 @@
+# Dependencias de Node
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Archivos de build y logs
+dist/
+build/
+*.log
+.env
+.DS_Store
+
+# Carpetas de editores
+.vscode/
+.idea/
+
+# Prisma (para no subir la BD local)
+prisma/migrations/*.sql
