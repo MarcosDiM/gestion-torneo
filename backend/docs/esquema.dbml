@@ -1,0 +1,39 @@
+// Copia esto en dbdiagram.io
+Table Torneo {
+    id integer [primary key]
+    nombre varchar
+}
+
+Table Equipo {
+    id integer [primary key]
+    nombre varchar
+    torneo_id integer
+}
+
+Table Jugador {
+    id integer [primary key]
+    nombre varchar
+    equipo_id integer
+}
+
+Table Partido {
+    id integer [primary key]
+    fecha timestamp
+    local_id integer
+    visitante_id integer
+    torneo_id integer
+}
+
+Table Gol {
+    id integer [primary key]
+    minuto integer
+    jugador_id integer
+    partido_id integer
+}
+
+Ref: Torneo.id < Equipo.torneo_id
+Ref: Equipo.id < Jugador.equipo_id
+Ref: Partido.local_id > Equipo.id
+Ref: Partido.visitante_id > Equipo.id
+Ref: Gol.jugador_id > Jugador.id
+Ref: Gol.partido_id > Partido.id
